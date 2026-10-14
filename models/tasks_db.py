@@ -1,5 +1,6 @@
 from models.Task import Task
 
+
 class TasksDB:
     def __init__(self):
         # self.tasks = []
@@ -16,27 +17,27 @@ class TasksDB:
 
     def get_all_tasks(self):
         return self.tasks
-    
+
     def get_task(self, task_id):
         for t in self.tasks:
             if t.task_id == task_id:
                 return t
         return None
-        
+
     def delete_task(self, task_id):
-        task_to_delete = None 
-        for t in self.tasks:      
+        task_to_delete = None
+        for t in self.tasks:
             if t.task_id == task_id:
                 task_to_delete = t
-        
+
         if task_to_delete is None:
             return None
         else:
             deleted_task = Task(
-                task_to_delete.task_id, 
-                task_to_delete.title, 
-                task_to_delete.description, 
-                True
+                task_to_delete.task_id,
+                task_to_delete.title,
+                task_to_delete.description,
+                True,
             )
             self.tasks.remove(task_to_delete)
             return deleted_task
